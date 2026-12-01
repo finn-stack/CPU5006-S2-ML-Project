@@ -3,10 +3,10 @@
 CPU5006 - Artificial Intelligence
 
 ## Team Members
-Finnley Sheridan-Smith
-Steven
-Rohit
-Haydar
+- Finnley Sheridan-Smith
+- Steven
+- Rohit
+- Haydar
 
 ## Project Overview
 This repository contains all materials relating to the CPU5006 Machine Learning research project, including datasets, source code, experimental results, figures, documentation, and supporting artefacts.
@@ -24,35 +24,35 @@ How does the performance of Logistic Regression, Random Forest, Support Vector M
 It is expected that the Convolutional Neural Network (CNN) will achieve the highest classification accuracy due to its ability to automatically learn complex image features, while traditional machine learning models will show lower but competitive performance.
 
 ## Project Objectives
-Investigate the problem of image classification.
-Explore existing machine learning approaches for image recognition.
-Build and train multiple machine learning models.
-Evaluate model performance using standard evaluation metrics.
-Compare classification results across different algorithms.
-Identify strengths and weaknesses of each model.
-Determine the most suitable algorithm for the Fashion-MNIST dataset.
+- Investigate the problem of image classification.
+- Explore existing machine learning approaches for image recognition.
+- Build and train multiple machine learning models.
+- Evaluate model performance using standard evaluation metrics.
+- Compare classification results across different algorithms.
+- Identify strengths and weaknesses of each model.
+- Determine the most suitable algorithm for the Fashion-MNIST dataset.
 
 ## Dataset
 ## Fashion-MNIST Dataset
 ## Dataset Information:
 
-70,000 grayscale images
-10 clothing categories
-28 × 28 pixel images
-60,000 training samples
-10,000 testing samples
+- 70,000 grayscale images
+- 10 clothing categories
+- 28 × 28 pixel images
+- 60,000 training samples
+- 10,000 testing samples
 
 ## Clothing Categories
-T-Shirt/Top
-Trouser
-Pullover
-Dress
-Coat
-Sandal
-Shirt
-Sneaker
-Bag
-Ankle Boot
+- T-Shirt/Top
+- Trouser
+- Pullover
+- Dress
+- Coat
+- Sandal
+- Shirt
+- Sneaker
+- Bag
+- Ankle Boot
 
 ## Dataset Source
 https://github.com/zalandoresearch/fashion-mnist
@@ -75,58 +75,57 @@ A deep learning architecture specifically designed for image processing and comp
 ## Data Preparation
 The dataset may undergo the following preprocessing steps:
 
-Dataset exploration
-Class distribution analysis
-Image normalisation
-Pixel value scaling
-Data reshaping
-Feature extraction (where applicable)
-Training and testing split validation
+- Dataset exploration
+- Class distribution analysis
+- Image normalisation
+- Pixel value scaling
+- Data reshaping
+- Feature extraction (where applicable)
+- Training and testing split validation
 
 ## Evaluation Metrics
-Models will be compared using:
+### Models will be compared using:
 
-Accuracy
-Precision
-Recall
-F1 Score
-Confusion Matrix
-Additional Evaluation
-Training Time
-Prediction Time
-Classification Reports
-Per-Class Performance Analysis
-Expected Outputs
-Model Evaluation
-Classification Reports
-Confusion Matrices
-Performance Comparison Tables
-Final Model Rankings
-Visualisations
-Sample Dataset Images
-Class Distribution Charts
-Confusion Matrix Heatmaps
-Accuracy Comparison Graphs
-Training and Validation Curves (CNN)
-Repository Structure
-CPU5006-S2-ML-Project/
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- Confusion Matrix
 
+### Additional Evaluation
+- Training Time
+- Prediction Time
+- Classification Reports
+- Per-Class Performance Analysis
 
+## Expected Outputs
+### Model Evaluation
+- Classification Reports
+- Confusion Matrices
+- Performance Comparison Tables
+- Final Model Rankings
+  
+### Visualisations
+- Sample Dataset Images
+- Class Distribution Charts
+- Confusion Matrix Heatmaps
+- Accuracy Comparison Graphs
+- Training and Validation Curves (CNN)
 
 ## Project Status
-Component	Status
-Research Topic	Proposed
-Dataset	Selected
-Research Question	Proposed
-Algorithms	Proposed
-Literature Review	Pending
-Implementation	Pending
-Evaluation	Pending
-Final Report	Pending
+- Component	Status
+- Research Topic	Proposed
+- Dataset	Selected
+- Research Question	Proposed
+- Algorithms	Proposed
+- Literature Review	Pending
+- Implementation	Pending
+- Evaluation	Pending
+- Final Report	Pending
 
 ## Module Assessment Deliverables
-Machine Learning Research Paper
-Experimental Results
-Source Code Repository
-Conference-Style Presentation
-Supporting Documentation
+- Machine Learning Research Paper
+- Experimental Results
+- Source Code Repository
+- Conference-Style Presentation
+- Supporting Documentation
