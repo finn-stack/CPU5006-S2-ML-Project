@@ -1,118 +1,147 @@
-# CPU5006 S2 Machine Learning Research Project
-
-## Module
+CPU5006 S2 Machine Learning Research Project
+Module
 CPU5006 - Artificial Intelligence
 
-## Team Members
-
-- Finnley Sheridan-Smith
-- Steven
-- Rohit
-- Haydar
-
-## Project Overview
+Team Members
+Finnley Sheridan-Smith
+Steven
+Rohit
+Haydar
+Project Overview
 This repository contains all materials relating to the CPU5006 Machine Learning research project, including datasets, source code, experimental results, figures, documentation, and supporting artefacts.
 
-The project aims to investigate a machine learning research question, develop and evaluate one or more machine learning models, and present the findings through a scientific research paper and conference presentation.
+The project aims to investigate a machine learning research question, develop and evaluate multiple machine learning models, and present the findings through a scientific research paper and conference presentation.
 
-## Proposed Research Topic
-Fake News Detection
+Research Topic
+Fashion-MNIST Image Classification
+Fashion-MNIST is a computer vision dataset consisting of grayscale images representing different categories of clothing items. This project investigates how effectively machine learning algorithms can classify clothing images and compares the performance of traditional machine learning techniques with deep learning approaches.
 
-The rapid spread of misinformation online has created significant challenges for individuals, organisations, and governments. Automated fake news detection systems may assist in identifying misleading or false information before it spreads further.
+Research Question
+How does the performance of Logistic Regression, Random Forest, Support Vector Machine (SVM), and Convolutional Neural Network (CNN) models compare when classifying Fashion-MNIST images?
 
-## Proposed Research Question
+Hypothesis
+It is expected that the Convolutional Neural Network (CNN) will achieve the highest classification accuracy due to its ability to automatically learn complex image features, while traditional machine learning models will show lower but competitive performance.
 
-How effectively can machine learning algorithms distinguish between real and fake news articles, and which machine learning model provides the best overall classification performance?
+Project Objectives
+Investigate the problem of image classification.
+Explore existing machine learning approaches for image recognition.
+Build and train multiple machine learning models.
+Evaluate model performance using standard evaluation metrics.
+Compare classification results across different algorithms.
+Identify strengths and weaknesses of each model.
+Determine the most suitable algorithm for the Fashion-MNIST dataset.
+Dataset
+Fashion-MNIST Dataset
+Dataset Information:
 
-## Objectives
-Investigate the problem of fake news classification.
+70,000 grayscale images
+10 clothing categories
+28 × 28 pixel images
+60,000 training samples
+10,000 testing samples
+Clothing Categories
+T-Shirt/Top
+Trouser
+Pullover
+Dress
+Coat
+Sandal
+Shirt
+Sneaker
+Bag
+Ankle Boot
+Dataset Source
+https://github.com/zalandoresearch/fashion-mnist
 
-Explore existing research and machine learning approaches.
+Machine Learning Models
+The following algorithms will be implemented and evaluated:
 
-Build and evaluate multiple machine learning models.
+Logistic Regression
+A baseline machine learning classifier.
 
-Compare classification performance across models.
+Random Forest
+An ensemble learning algorithm based on decision trees.
 
-Identify strengths and limitations of each approach.
+Support Vector Machine (SVM)
+A supervised machine learning model designed for classification tasks.
 
-Determine the most suitable model for this dataset.
+Convolutional Neural Network (CNN)
+A deep learning architecture specifically designed for image processing and computer vision tasks.
 
-## Dataset
-Fake and Real News Dataset (Kaggle)
+Data Preparation
+The dataset may undergo the following preprocessing steps:
 
-## Dataset Purpose
+Dataset exploration
+Class distribution analysis
+Image normalisation
+Pixel value scaling
+Data reshaping
+Feature extraction (where applicable)
+Training and testing split validation
+Evaluation Metrics
+Models will be compared using:
 
-The dataset contains labelled news articles classified as either:
-
-- Real News
-- Fake News
-
-## Dataset Link
-To be added following team approval.
-
-## Proposed Machine Learning Algorithms
-The following algorithms are proposed for comparison:
-
-### Baseline Model
-- Multinomial Naive Bayes
-
-### Linear Model
-- Logistic Regression
-
-### Ensemble Model
-- Random Forest
-
-### Optional Advanced Model
-- Support Vector Machine (SVM)
-
-## Data Preparation
-Potential preprocessing steps include:
-
-- Removal of duplicates
-- Missing value analysis
-- Text cleaning
-- Tokenisation
-- Stop-word removal
-- Stemming or Lemmatisation
-- TF-IDF Vectorisation
-- Train/Test Split
-
-## Evaluation Metrics
-Performance could be evaluated using:
-
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-- Confusion Matrix
-
-## Additional metrics may include:
-
-- ROC Curve
-- AUC Score
-- Training Time
-- Prediction Time
-
-## Expected Outputs
-
-### Model Evaluation
-- Classification Reports
-- Confusion Matrices
-- ROC Curves
-- Performance Comparison Tables
-
-### Visualisations
-- Dataset Distribution Graphs
-- Word Frequency Analysis
-- Model Performance Comparisons
-- Feature Importance Visualisations
-
-
-## Project Status
-
-Project planning and topic selection in progress.
-
-- Research Topic: Proposed
-- Dataset: Proposed
-- Research Question: Proposed
-- Algorithms: Proposed
+Accuracy
+Precision
+Recall
+F1 Score
+Confusion Matrix
+Additional Evaluation
+Training Time
+Prediction Time
+Classification Reports
+Per-Class Performance Analysis
+Expected Outputs
+Model Evaluation
+Classification Reports
+Confusion Matrices
+Performance Comparison Tables
+Final Model Rankings
+Visualisations
+Sample Dataset Images
+Class Distribution Charts
+Confusion Matrix Heatmaps
+Accuracy Comparison Graphs
+Training and Validation Curves (CNN)
+Repository Structure
+CPU5006-S2-ML-Project/
+│
+├── dataset/
+│   ├── raw/
+│   └── processed/
+│
+├── notebooks/
+│
+├── src/
+│   ├── preprocessing/
+│   ├── models/
+│   └── evaluation/
+│
+├── results/
+│   ├── figures/
+│   ├── reports/
+│   └── metrics/
+│
+├── paper/
+│
+├── presentation/
+│
+├── requirements.txt
+│
+└── README.md
+Project Status
+Component	Status
+Research Topic	Proposed
+Dataset	Selected
+Research Question	Proposed
+Algorithms	Proposed
+Literature Review	Pending
+Implementation	Pending
+Evaluation	Pending
+Final Report	Pending
+Module Assessment Deliverables
+Machine Learning Research Paper
+Experimental Results
+Source Code Repository
+Conference-Style Presentation
+Supporting Documentation
