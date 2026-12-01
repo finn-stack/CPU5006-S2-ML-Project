@@ -1,4 +1,4 @@
-CPU5006 S2 Machine Learning Research Project
+## CPU5006 S2 Machine Learning Research Project
 Module
 CPU5006 - Artificial Intelligence
 
