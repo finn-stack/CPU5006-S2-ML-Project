@@ -1,16 +1,24 @@
-Raw Data
-This folder contains the original datasets used by the project.
+# Raw Data
+This folder contains the original Fashion-MNIST dataset files used throughout the project.
 
-Files in this directory should remain unchanged and represent the source data exactly as downloaded from the original provider.
+Files stored in this directory should remain unchanged and represent the original dataset exactly as obtained from the source provider.
 
-Current dataset source:
+## Current Dataset Source
+Fashion-MNIST Dataset (Zalando Research)
 
-Kaggle Fake and Real News Dataset
-Example files:
+## Example Files
+- train-images-idx3-ubyte
+- train-labels-idx1-ubyte
+- t10k-images-idx3-ubyte
+- t10k-labels-idx1-ubyte
 
-Fake.csv
-True.csv
+Or if using CSV format:
+- fashion-mnist_train.csv
+- fashion-mnist_test.csv
 
+## Important
 Do not modify files in this directory.
 
-Any cleaning, filtering, preprocessing, feature engineering or transformations should be performed on copies of the data and saved to the appropriate folders.
+Any data preparation, preprocessing, normalisation, feature extraction, reshaping, or other transformations should be performed on copies of the data and saved to the appropriate processed data folders.
+
+This ensures the original dataset remains available for reproducibility and verification throughout the project.
