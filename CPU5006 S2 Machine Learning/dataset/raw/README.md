@@ -22,3 +22,21 @@ Do not modify files in this directory.
 Any data preparation, preprocessing, normalisation, feature extraction, reshaping, or other transformations should be performed on copies of the data and saved to the appropriate processed data folders.
 
 This ensures the original dataset remains available for reproducibility and verification throughout the project.
+
+
+# Raw Dataset
+The Fashion-MNIST dataset is not stored in this repository due to file size limitations.
+
+## Dataset Source
+Fashion-MNIST (Zalando Research)
+https://github.com/zalandoresearch/fashion-mnist
+
+## Download Instructions
+Download the dataset from the source above and place the files in this directory before running the project.
+
+Expected files:
+- fashion-mnist_train.csv
+- fashion-mnist_test.csv
+
+## Note
+The dataset is excluded from version control to keep the repository lightweight and compliant with GitHub file size limitations.
