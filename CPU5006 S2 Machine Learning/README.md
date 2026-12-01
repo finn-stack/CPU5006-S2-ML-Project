@@ -1,28 +1,29 @@
-## CPU5006 S2 Machine Learning Research Project
-Module
+# CPU5006 S2 Machine Learning Research Project
+## Module
 CPU5006 - Artificial Intelligence
 
-Team Members
+## Team Members
 Finnley Sheridan-Smith
 Steven
 Rohit
 Haydar
-Project Overview
+
+## Project Overview
 This repository contains all materials relating to the CPU5006 Machine Learning research project, including datasets, source code, experimental results, figures, documentation, and supporting artefacts.
 
 The project aims to investigate a machine learning research question, develop and evaluate multiple machine learning models, and present the findings through a scientific research paper and conference presentation.
 
-Research Topic
+## Research Topic
 Fashion-MNIST Image Classification
 Fashion-MNIST is a computer vision dataset consisting of grayscale images representing different categories of clothing items. This project investigates how effectively machine learning algorithms can classify clothing images and compares the performance of traditional machine learning techniques with deep learning approaches.
 
-Research Question
+## Research Question
 How does the performance of Logistic Regression, Random Forest, Support Vector Machine (SVM), and Convolutional Neural Network (CNN) models compare when classifying Fashion-MNIST images?
 
-Hypothesis
+## Hypothesis
 It is expected that the Convolutional Neural Network (CNN) will achieve the highest classification accuracy due to its ability to automatically learn complex image features, while traditional machine learning models will show lower but competitive performance.
 
-Project Objectives
+## Project Objectives
 Investigate the problem of image classification.
 Explore existing machine learning approaches for image recognition.
 Build and train multiple machine learning models.
@@ -30,16 +31,18 @@ Evaluate model performance using standard evaluation metrics.
 Compare classification results across different algorithms.
 Identify strengths and weaknesses of each model.
 Determine the most suitable algorithm for the Fashion-MNIST dataset.
-Dataset
-Fashion-MNIST Dataset
-Dataset Information:
+
+## Dataset
+## Fashion-MNIST Dataset
+## Dataset Information:
 
 70,000 grayscale images
 10 clothing categories
 28 × 28 pixel images
 60,000 training samples
 10,000 testing samples
-Clothing Categories
+
+## Clothing Categories
 T-Shirt/Top
 Trouser
 Pullover
@@ -50,25 +53,26 @@ Shirt
 Sneaker
 Bag
 Ankle Boot
-Dataset Source
+
+## Dataset Source
 https://github.com/zalandoresearch/fashion-mnist
 
-Machine Learning Models
+## Machine Learning Models
 The following algorithms will be implemented and evaluated:
 
-Logistic Regression
+## Logistic Regression
 A baseline machine learning classifier.
 
-Random Forest
+## Random Forest
 An ensemble learning algorithm based on decision trees.
 
-Support Vector Machine (SVM)
+## Support Vector Machine (SVM)
 A supervised machine learning model designed for classification tasks.
 
-Convolutional Neural Network (CNN)
+## Convolutional Neural Network (CNN)
 A deep learning architecture specifically designed for image processing and computer vision tasks.
 
-Data Preparation
+## Data Preparation
 The dataset may undergo the following preprocessing steps:
 
 Dataset exploration
@@ -78,7 +82,8 @@ Pixel value scaling
 Data reshaping
 Feature extraction (where applicable)
 Training and testing split validation
-Evaluation Metrics
+
+## Evaluation Metrics
 Models will be compared using:
 
 Accuracy
@@ -105,31 +110,10 @@ Accuracy Comparison Graphs
 Training and Validation Curves (CNN)
 Repository Structure
 CPU5006-S2-ML-Project/
-│
-├── dataset/
-│   ├── raw/
-│   └── processed/
-│
-├── notebooks/
-│
-├── src/
-│   ├── preprocessing/
-│   ├── models/
-│   └── evaluation/
-│
-├── results/
-│   ├── figures/
-│   ├── reports/
-│   └── metrics/
-│
-├── paper/
-│
-├── presentation/
-│
-├── requirements.txt
-│
-└── README.md
-Project Status
+
+
+
+## Project Status
 Component	Status
 Research Topic	Proposed
 Dataset	Selected
@@ -139,7 +123,8 @@ Literature Review	Pending
 Implementation	Pending
 Evaluation	Pending
 Final Report	Pending
-Module Assessment Deliverables
+
+## Module Assessment Deliverables
 Machine Learning Research Paper
 Experimental Results
 Source Code Repository
