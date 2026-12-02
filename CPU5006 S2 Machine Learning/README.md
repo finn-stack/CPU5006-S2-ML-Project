@@ -54,8 +54,19 @@ It is expected that the Convolutional Neural Network (CNN) will achieve the high
 - Bag
 - Ankle Boot
 
-## Dataset Source
-https://github.com/zalandoresearch/fashion-mnist
+## Dataset 
+Fashion-MNIST 
+
+### Dataset Source 
+Fashion-MNIST Dataset (Zalando Research) https://github.com/zalandoresearch/fashion-mnist 
+
+### Dataset Access 
+The dataset is accessed directly using the TensorFlow/Keras dataset API rather than being stored within this repository.
+
+python:
+
+from tensorflow.keras.datasets import fashion_mnist
+(X_train, y_train), (X_test, y_test) = fashion_mnist.load_data()
 
 ## Machine Learning Models
 The following algorithms will be implemented and evaluated:
