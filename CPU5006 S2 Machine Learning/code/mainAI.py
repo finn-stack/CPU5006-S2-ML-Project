@@ -28,3 +28,48 @@ Compare Results
 Save Results
 
 Program
+
+
+
+
+
+# Data flow between project files.
+# Defines the information passed between modules
+# and the expected outputs returned to mainAI.py.
+
+
+#preprocessing (Now mainAI.py has the processed dataset.)
+#X_train, X_test, y_train, y_test = preprocess_data()
+
+
+#trinaing models 
+#models = train_models(
+    #X_train,
+    #y_train
+#)
+
+
+
+
+#evaluation 
+#results = evaluate_models(
+    #models,
+    #X_test,
+    #y_test
+#)
+
+
+
+#save_results(results)
+
+
+
+
+
+
+
+
+
+
+
+
