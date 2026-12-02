@@ -5,14 +5,16 @@ This folder contains the Python source code used to load the Fashion-MNIST datas
 
 # File Overview
 ## mainAI.py
-This is the main entry point of the project. It coordinates the overall workflow by calling the preprocessing, training, and evaluation components in the correct order.
+This is the main entry point of the project. It coordinates the overall machine learning workflow by calling the preprocessing, training and evaluation components in the correct order.
+
 Responsibilities:
-
-- Load and initialise project components.
-- Execute the machine learning workflow.
+- Initialise the project.
+- Load project modules and configuration settings.
+- Coordinate the execution of the machine learning workflow.
 - Control the order of processing steps.
-- Display or save final results.
-
+- Manage communication between project components.
+- Compare model performance results.
+- Display and save final outputs and reports.
 
 ## preprocessing.py
 This file is responsible for preparing the dataset before machine learning models are trained.
