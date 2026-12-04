@@ -87,6 +87,22 @@ def preprocess_data():
     plt.tight_layout()
     plt.show()
 
+    # ==================================================
+    # Normalise Data
+    # ==================================================
+    # Pixel values originally range from 0 to 255.
+    #
+    # The images are normalised to a range of 0 to 1 by
+    # dividing by 255.0. This was chosen because machine
+    # learning algorithms generally train more efficiently
+    # when feature values are on a similar scale.
+    #
+    # Normalisation reduces the influence of large numerical
+    # values, improves training stability and can help models 
+    # covering areas more quickly when learning
+    X_train = X_train.astype("float32") / 255.0
+    X_test = X_test.astype("float32") / 255.0
+
 
 
 
