@@ -59,3 +59,45 @@ def preprocess_data():
     print(f"Number of training samples: {len(X_train)}")
     print(f"Number of testing samples: {len(X_test)}")
     print(f"Number of classes: {len(class_names)}")
+    
+    # ==================================================
+    # Visualise Sample Images
+    # ==================================================
+    # Sample images are displayed before preprocessing and
+    # model training to verify that the dataset has loaded
+    # correctly and that labels correspond to the correct
+    # clothing categories.
+    #
+    # A grid layout was chosen as it allows multiple classes
+    # to be inspected at the same time, making it easier to
+    # identify incorrect labels, corrupted images or loading
+    # issues before training begins.
+    #
+    # Matplotlib is used because it provides a simple and
+    # effective method for visualising image-based datasets
+    # within machine learning workflows.
+    plt.figure(figsize = (12, 6))
+
+    for i in range (10)
+        plt .subploit (2, 5, i + 1)
+        plt.imshow(x_train[i], cmap="gray")
+        plt.title(class_names [y_train[i]])
+        plt.axis ("off")
+
+    plt.tight_layout()
+    plt.show()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
