@@ -130,7 +130,32 @@ def preprocess_data():
     X_test_cnn = X_test[..., None]
 
 
+    # ==================================================
+    # Return Processed Data
+    # ==================================================
+    # this section of code returns the processed data, including the flattened and 
+    # reshaped images for both fully connected and convolutional neural networks, as well as 
+    # the training and testing labels and class names.
+    return (
+        X_train_flat,
+        X_test_flat,
+        X_train_cnn,
+        X_test_cnn,
+        y_train,
+        y_test,
+        class_names
+    )
 
+
+# ==================================================
+# Test Preprocessing Function
+# ==================================================
+
+if __name__ == "__main__":
+    preprocess_data()
+    #this was useed as a testing function to check if the preprocessing 
+    # function was working correctly and to visualise the sample images before and 
+    # after preprocessing.
 
 
 
