@@ -103,6 +103,32 @@ def preprocess_data():
     X_train = X_train.astype("float32") / 255.0
     X_test = X_test.astype("float32") / 255.0
 
+    # ==================================================
+    # Reshape Data
+    # ==================================================
+
+    # Two versions of the dataset are created to support
+    # different machine learning approaches used within
+    # this project.
+    #
+    # Flattened datasets are created for traditional
+    # machine learning algorithms such as Logistic
+    # Regression, Random Forest and Support Vector
+    # Machines, as these models require one-dimensional
+    # feature vectors.
+    #
+    # Separate CNN datasets retain the original image
+    # structure and add a channel dimension. This approach
+    # was chosen because Convolutional Neural Networks
+    # utilise spatial relationships between pixels to
+    # identify image features more effectively than
+    # flattened inputs.
+    X_train_flat = X_train.reshape(X_train.shape[0], -1)
+    X_test_flat = X_test.reshape(X_test.shape[0], -1)
+
+    X_train_cnn = X_train[..., None]
+    X_test_cnn = X_test[..., None]
+
 
 
 
