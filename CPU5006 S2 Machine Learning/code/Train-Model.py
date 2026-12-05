@@ -40,23 +40,55 @@ def train_models(
     X_train_cnn,
     y_train
 ):
-    """Train and return the project's four classification models."""
-    # Configuration values are kept together for easy experimentation.
+    # ==================================================
+    # Configuration / Constants
+    # ==================================================
+    # Configuration values are stored as constants to
+    # improve readability and simplify experimentation.
+    #
+    # Keeping training parameters together allows model
+    # settings to be adjusted without modifying the
+    # training logic below.    
     RANDOM_STATE = 42
     MAX_ITERATIONS = 1000
     RANDOM_FOREST_TREES = 100
     NEURAL_NETWORK_EPOCHS = 10
     BATCH_SIZE = 32
 
-    # Logistic Regression provides a simple baseline.
-    logistic_model = LogisticRegression(
+    # ==================================================
+    # Train Logistic Regression
+    # ==================================================
+    # Logistic Regression is used as the project's
+    # baseline classifier.
+    #
+    # The model was selected because it is simple,
+    # computationally efficient and commonly used
+    # for classification tasks.
+    #
+    # This model provides a benchmark against which
+    # the performance of more advanced machine
+    # learning models can be compared.
+    logistic_model = LogisticRegression(   
         max_iter=MAX_ITERATIONS,
         random_state=RANDOM_STATE
     )
     print("Training Logistic Regression...")
     logistic_model.fit(X_train_flat, y_train)
 
-    # Random Forest combines multiple decision trees.
+    # ==================================================
+    # Train Random Forest
+    # ==================================================
+    # Random Forest combines multiple decision trees
+    # to improve prediction accuracy and reduce
+    # overfitting.
+    #    
+    # The model was selected because ensemble learning
+    # can capture more complex relationships than
+    # simple linear models.
+    #
+    # This allows the performance of a tree-based
+    # machine learning approach to be compared against
+    # the other classification models.
     random_forest_model = RandomForestClassifier(
         n_estimators=RANDOM_FOREST_TREES,
         random_state=RANDOM_STATE
@@ -64,12 +96,44 @@ def train_models(
     print("Training Random Forest...")
     random_forest_model.fit(X_train_flat, y_train)
 
-    # SVM is trained on the same flattened image data.
+    # ==================================================
+    # Train Support Vector Machine
+    # ==================================================
+    # The Support Vector Machine (SVM) model is trained
+    # using the flattened Fashion-MNIST dataset.
+    #
+    # SVM attempts to identify optimal decision
+    # boundaries between classes and is widely used
+    # for image classification problems.
+    #
+    # This model was selected because it provides a
+    # different classification approach from Logistic
+    # Regression and Random Forest, allowing the
+    # performance of multiple machine learning
+    # techniques to be compared.
     svm_model = SVC()
     print("Training SVM...")
     svm_model.fit(X_train_flat, y_train)
 
-    # Flatten image inputs before passing them to dense layers.
+    # ==================================================
+    # Train Neural Network
+    # ==================================================
+    # An Artificial Neural Network (ANN) is trained
+    # using the Fashion-MNIST dataset.
+    #
+    # The network receives image information, learns
+    # relationships between image features and clothing
+    # categories, and predicts the most likely class
+    # for each image.
+    #
+    # Neural Networks were selected because they are
+    # capable of identifying more complex patterns than
+    # many traditional machine learning algorithms and
+    # are commonly used for image classification tasks.
+    #
+    # A Softmax output layer is used to calculate the
+    # probability of an image belonging to each of the
+    # ten Fashion-MNIST clothing categories.
     neural_network_model = Sequential([
         Input(shape=X_train_cnn.shape[1:]),
         Flatten(),
@@ -90,7 +154,21 @@ def train_models(
         verbose=0
     )
 
-    # Return all fitted models for evaluation and comparison.
+    # ==================================================
+    # Store Trained Models
+    # ==================================================
+    # All trained models are stored within a Python
+    # dictionary.
+    #
+    # This allows multiple trained models to be
+    # organised under meaningful names and accessed
+    # easily during the evaluation stage of the
+    # project.
+    #
+    # The dictionary is returned to the calling
+    # program so the models can be used to generate
+    # predictions, calculate performance metrics and
+    # compare classification results.
     return {
         "logistic_regression": logistic_model,
         "random_forest": random_forest_model,
@@ -98,18 +176,40 @@ def train_models(
         "neural_network": neural_network_model
     }
 
-Configuration / Constants
+# ==================================================
+# Test Training Function
+# ==================================================
+# This section tests the complete training pipeline.
+#
+# Processed Fashion-MNIST data is imported from
+# preprocessing.py and supplied to train_models().
+#
+# Successful execution demonstrates that all models
+# can be trained correctly and returned for later
+# evaluation.
 
-Train Logistic Regression
+if __name__ == "__main__":
 
-Train Random Forest
+    from preprocessing import preprocess_data
 
-Train SVM
+    (
+        X_train_flat,
+        X_test_flat,
+        X_train_cnn,
+        X_test_cnn,
+        y_train,
+        y_test,
+        class_names
+    ) = preprocess_data()
 
-Train Neural Network
+    models = train_models(
+        X_train_flat,
+        X_train_cnn,
+        y_train
+    )
 
-tore Trained Models
+    print("Training completed successfully.")
+    print("Models trained:")
 
-Return Models
-
-Test Training Function
+    for model_name in models:
+        print(f"- {model_name}")
