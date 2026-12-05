@@ -21,15 +21,15 @@ def preprocess_data():
     # This list maps each numerical label to its corresponding clothing catagory, making the datase easier to inmterperate when displaying the images, 
     # analysising the predictions presenting the results.
     class_names = [
-        "T-shirt/Top"
-        "Trousers"
-        "Pullover"
-        "Dress"
-        "Coat"
-        "Sandel"
-        "Shirt"
-        "Sneaker"
-        "Bag"
+        "T-shirt/Top",
+        "Trousers",
+        "Pullover",
+        "Dress",
+        "Coat",
+        "Sandal",
+        "Shirt",
+        "Sneaker",
+        "Bag",
         "Ankle Boot"
     ]
 
@@ -78,9 +78,9 @@ def preprocess_data():
     # within machine learning workflows.
     plt.figure(figsize = (12, 6))
 
-    for i in range (10)
-        plt .subploit (2, 5, i + 1)
-        plt.imshow(x_train[i], cmap="gray")
+    for i in range (10):
+        plt .subplot (2, 5, i + 1)
+        plt.imshow(X_train[i], cmap="gray")
         plt.title(class_names [y_train[i]])
         plt.axis ("off")
 
@@ -146,25 +146,29 @@ def preprocess_data():
         class_names
     )
 
-
 # ==================================================
 # Test Preprocessing Function
 # ==================================================
-
+# This section tests the preprocessing function and
+# verifies that the returned datasets have the
+# expected dimensions for both machine learning
+# and convolutional neural network models. 
 if __name__ == "__main__":
-    preprocess_data()
-    #this was useed as a testing function to check if the preprocessing 
-    # function was working correctly and to visualise the sample images before and 
-    # after preprocessing.
 
+    (
+        X_train_flat,
+        X_test_flat,
+        X_train_cnn,
+        X_test_cnn,
+        y_train,
+        y_test,
+        class_names
+    ) = preprocess_data()
 
+    print("Preprocessing completed successfully.")
 
+    print("Flattened training shape:", X_train_flat.shape)
+    print("Flattened testing shape:", X_test_flat.shape)
 
-
-
-
-
-
-
-
-
+    print("CNN training shape:", X_train_cnn.shape)
+    print("CNN testing shape:", X_test_cnn.shape)
