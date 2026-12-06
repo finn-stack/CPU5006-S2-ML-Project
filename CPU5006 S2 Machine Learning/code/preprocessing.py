@@ -3,7 +3,6 @@
 # ==================================================
 from tensorflow.keras.datasets import fashion_mnist
 import matplotlib.pyplot as plt
-
 # ==================================================
 # Preprocessing Function
 # ==================================================
@@ -21,8 +20,8 @@ def preprocess_data():
     # This list maps each numerical label to its corresponding clothing catagory, making the datase easier to inmterperate when displaying the images, 
     # analysising the predictions presenting the results.
     class_names = [
-        "T-shirt/Top",
-        "Trousers",
+        "T-shirt",
+        "Trouser",
         "Pullover",
         "Dress",
         "Coat",
@@ -32,7 +31,6 @@ def preprocess_data():
         "Bag",
         "Ankle Boot"
     ]
-
     # ==================================================
     # Load Dataset
     # ==================================================
@@ -43,7 +41,6 @@ def preprocess_data():
     # without requiring manual downloads or additional file
     # handling within the project.
     (X_train, y_train), (X_test, y_test) = fashion_mnist.load_data()
-    
     # ===================================================
     # Display Dataset Information 
     # ===================================================
@@ -59,7 +56,10 @@ def preprocess_data():
     print(f"Number of training samples: {len(X_train)}")
     print(f"Number of testing samples: {len(X_test)}")
     print(f"Number of classes: {len(class_names)}")
-    
+
+    print("Class Names:")
+    for class_name in class_names:
+        print(f"- {class_name}")
     # ==================================================
     # Visualise Sample Images
     # ==================================================
@@ -86,7 +86,6 @@ def preprocess_data():
 
     plt.tight_layout()
     plt.show()
-
     # ==================================================
     # Normalise Data
     # ==================================================
@@ -102,11 +101,9 @@ def preprocess_data():
     # covering areas more quickly when learning
     X_train = X_train.astype("float32") / 255.0
     X_test = X_test.astype("float32") / 255.0
-
     # ==================================================
     # Reshape Data
     # ==================================================
-
     # Two versions of the dataset are created to support
     # different machine learning approaches used within
     # this project.
@@ -128,8 +125,6 @@ def preprocess_data():
 
     X_train_cnn = X_train[..., None]
     X_test_cnn = X_test[..., None]
-
-
     # ==================================================
     # Return Processed Data
     # ==================================================
@@ -145,7 +140,6 @@ def preprocess_data():
         y_test,
         class_names
     )
-
 # ==================================================
 # Test Preprocessing Function
 # ==================================================
