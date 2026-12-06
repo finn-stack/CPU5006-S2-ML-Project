@@ -30,7 +30,7 @@ from sklearn.metrics import (
 def evaluate_models(
     models,
     X_test_flat,
-    x_test_cnn,   
+    X_test_cnn,   
     y_test
 ):
     #===========================================================
