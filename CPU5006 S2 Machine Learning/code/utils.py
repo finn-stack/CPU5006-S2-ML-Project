@@ -96,8 +96,47 @@ def display_model_information(models):
         training_time = models["training_times"][model_name]
         print(f"Training Time: {training_time:.2f} seconds")
 
+# ==================================================
+# Save Trained Models
+# ==================================================
+def save_trained_models(models):
+    create_model_directory()
+    for model_name, model in models["models"].items():
+        if model_name == "cnn":
+            model.save(
+                os.path.join(
+                    MODEL_DIRECTORY,
+                    "cnn.keras"
+                )
+            )
+        else:
+            joblib.dump(
+                model,
+                os.path.join(
+                    MODEL_DIRECTORY,
+                    f"{model_name}.joblib"
+                )
+            )
+        print(f"{model_name} saved successfully.")
 
+# ==================================================
+# Load Trained Models
+# ==================================================
+def load_trained_models(models):
+    for model_name in models["models"]:
+        if model_name == "cnn":
+            file_path = os.path.join(MODEL_DIRECTORY, "cnn.keras")
+            models["models"][model_name] = keras.models.load_model(file_path)
+        else:
+            file_path = os.path.join(
+                MODEL_DIRECTORY,
+                f"{model_name}.joblib"
+            )
+            models["models"][model_name] = joblib.load(file_path)
 
+        print(f"{model_name} loaded successfully.")
+
+    return models
 
 
 
