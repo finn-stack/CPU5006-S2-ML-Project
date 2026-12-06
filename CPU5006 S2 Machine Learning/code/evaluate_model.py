@@ -24,7 +24,47 @@ import numpy as np
 # into tables for result comparison.
 import pandas as pd
 
-Generate Predictions
+# ==================================================
+# Generate Predictions
+# ==================================================
+# Each trained model is used to classify the unseen
+# test dataset.
+#
+# The resulting predictions are compared against the
+# true labels (y_test) during evaluation.
+
+# Generate Logistic Regression predictions using
+# the flattened test dataset.
+logistic_predictions = models["models"]["logistic_regression"].predict(
+    X_test_flat
+)
+# Select the trained Random Forest model and use it
+# to predict clothing categories for the test images.
+#
+# Like Logistic Regression, Random Forest expects
+# flattened image data rather than image matrices.
+random_forest_predictions = models["models"]["random_forest"].predict(
+    X_test_flat
+)
+# Select the trained Support Vector Machine model
+# and generate predictions for the test dataset.
+#
+# The SVM model was also trained using flattened
+# image data and therefore receives X_test_flat.
+svm_predictions = models["models"]["svm"].predict(
+    X_test_flat
+)
+# Generate CNN predictions using image-shaped test
+# data. np.argmax() converts probability outputs
+# into class labels.
+cnn_predictions = np.argmax(
+    models["models"]["cnn"].predict(
+        X_test_cnn,
+        verbose=0
+    ),
+    axis=1
+)
+
 
 Accuracy
 
