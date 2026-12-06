@@ -21,6 +21,27 @@ def evaluate_models(
 #===========================================================
 # Generate Predictions 
 #===========================================================
+    predictions = {}
+
+    predictions["Logistic Regression"] = (
+        models["models"]["logistic_regression"].predict(X_test_flat)
+    )
+
+    predictions["Random Forest"] = (
+        models["models"]["random_forest"].predict(X_test_flat)
+    )
+
+    predictions["SVM"] = (
+        models["models"]["svm"].predict(X_test_flat)
+    )
+    
+    predictions["CNN"] = np.argmax(
+        models["models"]["cnn"].predict(
+            X_test_cnn,
+            verbose=0
+        ),
+        axis=1
+    )
 #===========================================================
 # Accuracy 
 #===========================================================
