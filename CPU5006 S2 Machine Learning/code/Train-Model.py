@@ -26,7 +26,6 @@ from tensorflow.keras.layers import (
 )
 
 import time
-
 # ==================================================
 # Training Function
 # ==================================================
@@ -58,7 +57,6 @@ def train_models(
     RANDOM_FOREST_TREES = 100
     NEURAL_NETWORK_EPOCHS = 10
     BATCH_SIZE = 32
-
     # ==================================================
     # Train Logistic Regression
     # ==================================================
@@ -82,7 +80,6 @@ def train_models(
     logistic_model.fit(X_train_flat, y_train)
 
     logistic_time = time.time() - logistic_start
-
     # ==================================================
     # Train Random Forest
     # ==================================================
@@ -107,7 +104,6 @@ def train_models(
     random_forest_model.fit(X_train_flat, y_train)
  
     random_forest_time = time.time() - rf_start
-
     # ==================================================
     # Train Support Vector Machine
     # ==================================================
@@ -130,27 +126,21 @@ def train_models(
     svm_model.fit(X_train_flat, y_train)
 
     svm_time = time.time() - svm_start
-
     # ==================================================
-    # Train Neural Network
+    # Train Convolutional Neural Network (CNN)
     # ==================================================
-    # An Artificial Neural Network (ANN) is trained
+    # A Convolutional Neural Network (CNN) is trained
     # using the Fashion-MNIST dataset.
     #
-    # The network receives image information, learns
-    # relationships between image features and clothing
-    # categories, and predicts the most likely class
-    # for each image.
+    # CNNs are specifically designed for image
+    # classification because they can automatically
+    # learn visual features such as edges, shapes
+    # and textures.
     #
-    # Neural Networks were selected because they are
-    # capable of identifying more complex patterns than
-    # many traditional machine learning algorithms and
-    # are commonly used for image classification tasks.
-    #
-    # A Softmax output layer is used to calculate the
-    # probability of an image belonging to each of the
-    # ten Fashion-MNIST clothing categories.
-    neural_network_model = Sequential([
+    # Convolution and pooling layers allow the network
+    # to extract image features before performing
+    # classification.
+    cnn_model = Sequential([
         Input(shape=(28, 28, 1)),
 
         Conv2D(32, (3, 3), activation="relu"),
@@ -168,16 +158,16 @@ def train_models(
         Dense(10, activation="softmax")
     ])
 
-    neural_network_model.compile(
+    cnn_model.compile(
         optimizer="adam",
         loss="sparse_categorical_crossentropy",
         metrics=["accuracy"]
     )
-    print("Training Neural Network...")
+    print("Training CNN...")
 
     cnn_start = time.time()
 
-    neural_network_model.fit(
+    cnn_model.fit(
         X_train_cnn,
         y_train,
         epochs=NEURAL_NETWORK_EPOCHS,
@@ -186,7 +176,6 @@ def train_models(
     )
 
     cnn_time = time.time() - cnn_start
-
     # ==================================================
     # Store Trained Models
     # ==================================================
@@ -202,19 +191,22 @@ def train_models(
     # program so the models can be used to generate
     # predictions, calculate performance metrics and
     # compare classification results.
+
+    print("All models trained successfully.")
+
     return {
         "models": {
             "logistic_regression": logistic_model,
             "random_forest": random_forest_model,
             "svm": svm_model,
-            "neural_network": neural_network_model
+            "cnn": cnn_model
         },
 
         "training_times": {
             "logistic_regression": logistic_time,
             "random_forest": random_forest_time,
             "svm": svm_time,
-            "neural_network": cnn_time
+            "cnn": cnn_time        
         }
     }
 # ==================================================
@@ -228,7 +220,6 @@ def train_models(
 # Successful execution demonstrates that all models
 # can be trained correctly and returned for later
 # evaluation.
-
 if __name__ == "__main__":
 
     from preprocessing import preprocess_data
@@ -250,12 +241,13 @@ if __name__ == "__main__":
     )
 
     print("Training completed successfully.")
-    print("Models trained:")
+
+    print("\nModels trained:")
+
+    for model_name in models["models"]:
+        print(f"- {model_name}")
 
     print("\nTraining Times:")
 
-        for model_name, training_time in models["training_times"].items():
-         print(f"{model_name}: {training_time:.2f} seconds")
-
-        for model_name in models["models"]:
-    print(f"- {model_name}")
+    for model_name, training_time in models["training_times"].items():
+        print(f"{model_name}: {training_time:.2f} seconds")
