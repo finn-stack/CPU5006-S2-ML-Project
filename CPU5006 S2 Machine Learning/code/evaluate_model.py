@@ -140,7 +140,7 @@ def evaluate_models(
     # Results are exported to a CSV file so they can
     # be reused within the report, presentation and
     # future analysis without rerunning the evaluation.
-    Comparison_table.to.csv(
+    comparison_table.to.csv(
         "model_evaluation_resuts.csv",
         index=False
     )
