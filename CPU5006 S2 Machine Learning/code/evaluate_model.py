@@ -65,8 +65,32 @@ cnn_predictions = np.argmax(
     axis=1
 )
 
+# ==================================================
+# Calculate Accuracy Scores
+# ==================================================
+# Accuracy measures the percentage of predictions
+# that were classified correctly.
 
-Accuracy
+# Logistic Regression accuracy
+logistic_accuracy = accuracy_score(
+    y_test,
+    logistic_predictions
+)
+# Random Forest accuracy
+random_forest_accuracy = accuracy_score(
+    y_test,
+    random_forest_predictions
+)
+# Support Vector Machine accuracy
+svm_accuracy = accuracy_score(
+    y_test,
+    svm_predictions
+)
+# CNN accuracy
+cnn_accuracy = accuracy_score(
+    y_test,
+    cnn_predictions
+)
 
 Precision
 
