@@ -86,4 +86,3 @@ def make_predictions(models, model_name, X_test_flat, X_test_cnn):
 
 
 
-
