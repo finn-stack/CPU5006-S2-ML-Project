@@ -42,3 +42,48 @@ def display_model_information(models):
         training_time = models["training_times"][model_name]
 
         print(f"Training Time: {training_time:.2f} seconds")
+
+# ==================================================
+# Create Model Directory
+# ==================================================
+def create_model_directory():
+
+    os.makedirs(
+        MODEL_DIRECTORY,
+        exist_ok=True
+    )
+
+    print("Model directory is ready.")
+
+# ==================================================
+# Prediction Function
+# ==================================================
+def make_predictions(models, model_name, X_test_flat, X_test_cnn):
+
+    if model_name not in models["models"]:
+        raise ValueError(f"Model '{model_name}' was not found.")
+
+    if model_name == "cnn":
+        predictions = models["models"]["cnn"].predict(
+            X_test_cnn,
+            verbose=0
+        )
+        return np.argmax(predictions, axis=1)
+
+    return models["models"][model_name].predict(X_test_flat)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
