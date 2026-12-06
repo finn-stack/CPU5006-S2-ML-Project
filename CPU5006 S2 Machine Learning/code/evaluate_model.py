@@ -45,6 +45,22 @@ def evaluate_models(
 #===========================================================
 # Accuracy 
 #===========================================================
+    results = []
+
+    for model_name, model_predictions in predictions.items():
+
+        accuracy = accuracy_score(
+            y_test,
+            model_predictions
+        )
+
+        results.append({
+            "Model": model_name,
+            "Accuracy": accuracy
+        })
+
+        print(f"\n{model_name}")
+        print(f"Accuracy: {accuracy:.4f}")
 #===========================================================
 # Classification Report 
 #===========================================================
