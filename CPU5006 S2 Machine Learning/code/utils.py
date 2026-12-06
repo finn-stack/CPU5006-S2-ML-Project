@@ -85,7 +85,16 @@ def get_prediction_confidence(model, model_name, X_test_flat, X_test_cnn):
 
     return None
 
-
+# ==================================================
+# Display Model Information
+# ==================================================
+def display_model_information(models):
+    print("\nTrained Model Information")
+    print("=" * 40)
+    for model_name in models["models"]:
+        print(f"\nModel: {model_name}")
+        training_time = models["training_times"][model_name]
+        print(f"Training Time: {training_time:.2f} seconds")
 
 
 
