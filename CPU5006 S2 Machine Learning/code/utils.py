@@ -72,6 +72,18 @@ def make_predictions(models, model_name, X_test_flat, X_test_cnn):
 
     return models["models"][model_name].predict(X_test_flat)
 
+# ==================================================
+# Prediction Confidence Function
+# ==================================================
+def get_prediction_confidence(model, model_name, X_test_flat, X_test_cnn):
+
+    if model_name == "cnn":
+        return model.predict(X_test_cnn, verbose=0)
+
+    if hasattr(model, "predict_proba"):
+        return model.predict_proba(X_test_flat)
+
+    return None
 
 
 
