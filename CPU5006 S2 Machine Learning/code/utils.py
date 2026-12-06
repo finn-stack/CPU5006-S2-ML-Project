@@ -138,8 +138,27 @@ def load_trained_models(models):
 
     return models
 
+# ==================================================
+# Test Utility Functions
+# ==================================================
+if __name__ == "__main__":
+    # Train models, then save them
+    from preprocessing import preprocess_data
+    from train_model import train_models
 
+    (
+        X_train_flat,
+        X_test_flat,
+        X_train_cnn,
+        X_test_cnn,
+        y_train,
+        y_test,
+        class_names
+    ) = preprocess_data()
 
+    models = train_models(X_train_flat, X_train_cnn, y_train)
+
+    save_trained_models(models)
 
 
 
