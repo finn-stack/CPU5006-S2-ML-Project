@@ -5,23 +5,27 @@
 # It is imported as the project's baseline model so its results
 # can be compared with the more complex machine learning models.
 from sklearn.linear_model import LogisticRegression
-
 # RandomForestClassifier creates an ensemble model from decision trees.
 # It is needed to capture patterns that may not be represented by a linear model.
 from sklearn.ensemble import RandomForestClassifier
-
 # SVC provides a Support Vector Machine classifier.
 # It is needed to test a different approach for separating image classes.
 from sklearn.svm import SVC
-
 # Sequential creates a neural network by stacking layers in order.
 # It is needed to build the Keras model used for Fashion-MNIST classification.
 from tensorflow.keras.models import Sequential
-
 # Dense adds fully connected neural network layers.
 # Flatten converts each image array into a one-dimensional input.
 # Input defines the shape of the image data entering the neural network.
-from tensorflow.keras.layers import Dense, Flatten, Input
+from tensorflow.keras.layers import (
+    Dense,
+    Flatten,
+    Input,
+    Conv2D,
+    MaxPooling2D
+)
+
+import time
 
 # ==================================================
 # Training Function
@@ -73,7 +77,11 @@ def train_models(
         random_state=RANDOM_STATE
     )
     print("Training Logistic Regression...")
+    logistic_start = time.time()
+
     logistic_model.fit(X_train_flat, y_train)
+
+    logistic_time = time.time() - logistic_start
 
     # ==================================================
     # Train Random Forest
@@ -94,7 +102,11 @@ def train_models(
         random_state=RANDOM_STATE
     )
     print("Training Random Forest...")
+    rf_start = time.time()
+ 
     random_forest_model.fit(X_train_flat, y_train)
+ 
+    random_forest_time = time.time() - rf_start
 
     # ==================================================
     # Train Support Vector Machine
@@ -111,9 +123,13 @@ def train_models(
     # Regression and Random Forest, allowing the
     # performance of multiple machine learning
     # techniques to be compared.
-    svm_model = SVC()
+    svm_model = SVC(kernel="linear") 
     print("Training SVM...")
+    svm_start = time.time()
+
     svm_model.fit(X_train_flat, y_train)
+
+    svm_time = time.time() - svm_start
 
     # ==================================================
     # Train Neural Network
@@ -135,17 +151,32 @@ def train_models(
     # probability of an image belonging to each of the
     # ten Fashion-MNIST clothing categories.
     neural_network_model = Sequential([
-        Input(shape=X_train_cnn.shape[1:]),
+        Input(shape=(28, 28, 1)),
+
+        Conv2D(32, (3, 3), activation="relu"),
+
+        MaxPooling2D((2, 2)),
+    
+        Conv2D(64, (3, 3), activation="relu"),
+
+        MaxPooling2D((2, 2)),
+    
         Flatten(),
+
         Dense(128, activation="relu"),
+
         Dense(10, activation="softmax")
     ])
+
     neural_network_model.compile(
         optimizer="adam",
         loss="sparse_categorical_crossentropy",
         metrics=["accuracy"]
     )
     print("Training Neural Network...")
+
+    cnn_start = time.time()
+
     neural_network_model.fit(
         X_train_cnn,
         y_train,
@@ -153,6 +184,8 @@ def train_models(
         batch_size=BATCH_SIZE,
         verbose=0
     )
+
+    cnn_time = time.time() - cnn_start
 
     # ==================================================
     # Store Trained Models
@@ -170,12 +203,20 @@ def train_models(
     # predictions, calculate performance metrics and
     # compare classification results.
     return {
-        "logistic_regression": logistic_model,
-        "random_forest": random_forest_model,
-        "svm": svm_model,
-        "neural_network": neural_network_model
-    }
+        "models": {
+            "logistic_regression": logistic_model,
+            "random_forest": random_forest_model,
+            "svm": svm_model,
+            "neural_network": neural_network_model
+        },
 
+        "training_times": {
+            "logistic_regression": logistic_time,
+            "random_forest": random_forest_time,
+            "svm": svm_time,
+            "neural_network": cnn_time
+        }
+    }
 # ==================================================
 # Test Training Function
 # ==================================================
@@ -211,5 +252,10 @@ if __name__ == "__main__":
     print("Training completed successfully.")
     print("Models trained:")
 
-    for model_name in models:
-        print(f"- {model_name}")
+    print("\nTraining Times:")
+
+        for model_name, training_time in models["training_times"].items():
+         print(f"{model_name}: {training_time:.2f} seconds")
+
+        for model_name in models["models"]:
+    print(f"- {model_name}")
