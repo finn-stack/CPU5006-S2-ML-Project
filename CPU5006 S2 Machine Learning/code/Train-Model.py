@@ -10,7 +10,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 # SVC provides a Support Vector Machine classifier.
 # It is needed to test a different approach for separating image classes.
-from sklearn.svm import SVC
+from sklearn.svm import LinearSVC
 # Sequential creates a neural network by stacking layers in order.
 # It is needed to build the Keras model used for Fashion-MNIST classification.
 from tensorflow.keras.models import Sequential
@@ -26,6 +26,7 @@ from tensorflow.keras.layers import (
 )
 
 import time
+
 # ==================================================
 # Training Function
 # ==================================================
@@ -57,6 +58,7 @@ def train_models(
     RANDOM_FOREST_TREES = 100
     NEURAL_NETWORK_EPOCHS = 10
     BATCH_SIZE = 32
+    
     # ==================================================
     # Train Logistic Regression
     # ==================================================
@@ -80,6 +82,7 @@ def train_models(
     logistic_model.fit(X_train_flat, y_train)
 
     logistic_time = time.time() - logistic_start
+    
     # ==================================================
     # Train Random Forest
     # ==================================================
@@ -100,10 +103,11 @@ def train_models(
     )
     print("Training Random Forest...")
     rf_start = time.time()
- 
+
     random_forest_model.fit(X_train_flat, y_train)
- 
+
     random_forest_time = time.time() - rf_start
+
     # ==================================================
     # Train Support Vector Machine
     # ==================================================
@@ -119,13 +123,22 @@ def train_models(
     # Regression and Random Forest, allowing the
     # performance of multiple machine learning
     # techniques to be compared.
-    svm_model = SVC(kernel="linear") 
+    svm_model = LinearSVC(
+    random_state=RANDOM_STATE,
+    max_iter=1000
+    )
+
     print("Training SVM...")
+
     svm_start = time.time()
 
-    svm_model.fit(X_train_flat, y_train)
+    svm_model.fit(
+        X_train_flat,
+        y_train
+    )
 
     svm_time = time.time() - svm_start
+
     # ==================================================
     # Train Convolutional Neural Network (CNN)
     # ==================================================
@@ -176,6 +189,7 @@ def train_models(
     )
 
     cnn_time = time.time() - cnn_start
+
     # ==================================================
     # Store Trained Models
     # ==================================================
