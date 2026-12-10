@@ -31,6 +31,13 @@ def preprocess_data():
         "Bag",
         "Ankle Boot"
     ]
+    # Note:
+    # These class labels are defined by the official Fashion-MNIST
+    # dataset and have been retained unchanged throughout the project.
+    # Some footwear images labelled as "Sandal" may visually resemble
+    # high-heeled shoes; however, Fashion-MNIST groups these items
+    # within the Sandal category rather than providing a separate
+    # high-heel classification.
     # ==================================================
     # Load Dataset
     # ==================================================
