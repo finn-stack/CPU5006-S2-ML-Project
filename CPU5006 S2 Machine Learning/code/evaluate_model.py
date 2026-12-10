@@ -9,6 +9,7 @@
 # improving readability and maintainability.
 import numpy as np
 import pandas as pd
+from utils import plot_confusion_matrix, plot_misclassifications
 
 from sklearn.metrics import (
     accuracy_score,
@@ -104,24 +105,22 @@ def evaluate_models(
                 model_predictions
             )
         )
-        #===========================================================
+        
+        # ==================================================
         # Confusion Matrix 
-        #===========================================================
+        # ==================================================
         # A confusion matrix is generated to identify where
         # classification errors occur between clothing
         # categories.
-        #
-        # This was chosen because accuracy alone does not
-        # show which classes are being confused. The matrix
-        # provides a more detailed understanding of models
-        # behaviour and supports analysis of the results.
         print("\nConfusion Matrix:")
-        print(
-            confusion_matrix(
-                y_test,
-                model_predictions
-            )
-        )
+        cm = confusion_matrix(y_test, model_predictions)
+        print(cm)
+        
+        # Generate the graphs for the CNN only
+        if model_name.lower() == "cnn":
+            plot_confusion_matrix(cm, class_names)
+            plot_misclassifications(X_test_cnn, y_test, model_predictions, class_names)
+            
     #===========================================================
     # Compare Models 
     #===========================================================
