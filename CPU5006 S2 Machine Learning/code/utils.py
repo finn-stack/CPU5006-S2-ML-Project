@@ -226,6 +226,57 @@ if __name__ == "__main__":
     save_trained_models(models)
 
 
+# ==================================================
+# Graphing Functions
+# ==================================================
+def plot_training_curves(history):
+    plt.plot(history.history['accuracy'], label='Train')
+    plt.plot(history.history['val_accuracy'], label='Val')
+    plt.title('Training Accuracy')
+    plt.legend()
+    plt.savefig('training_curves.png')
+    plt.close()
+
+def plot_model_comparison(results_df):
+    plt.bar(results_df['Model'], results_df['Accuracy'])
+    plt.title('Accuracy Comparison')
+    plt.savefig('accuracy_comparison.png')
+    plt.close()
+
+def plot_training_times(times):
+    plt.bar(times.keys(), times.values())
+    plt.title('Training Times')
+    plt.savefig('training_time_comparison.png')
+    plt.close()
+
+def plot_feature_maps(cnn_model, X_test_cnn):
+    model = Model(inputs=cnn_model.inputs, outputs=cnn_model.layers[0].output)
+    maps = model.predict(X_test_cnn[0:1], verbose=0)
+    
+    for i in range(4):
+        plt.subplot(1, 4, i+1)
+        plt.imshow(maps[0, :, :, i], cmap='gray')
+        plt.axis('off')
+    plt.savefig('feature_maps.png')
+    plt.close()
+
+def plot_confusion_matrix(cm, classes):
+    plt.imshow(cm, cmap='Blues')
+    plt.title('Confusion Matrix')
+    plt.colorbar()
+    plt.savefig('confusion_matrix.png')
+    plt.close()
+
+def plot_misclassifications(X_test, y_test, preds, classes):
+    wrong = np.where(preds != y_test)[0][:4] # Just 4 images
+    
+    for i, idx in enumerate(wrong):
+        plt.subplot(1, 4, i+1)
+        plt.imshow(X_test[idx].reshape(28,28), cmap='gray')
+        plt.title(f"T:{classes[y_test[idx]]}\nP:{classes[preds[idx]]}", fontsize=8)
+        plt.axis('off')
+    plt.savefig('misclassifications.png')
+    plt.close()
 
 
 
