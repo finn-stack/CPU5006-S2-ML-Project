@@ -127,26 +127,6 @@ def get_prediction_confidence(model, model_name, X_test_flat, X_test_cnn):
     return None
 
 # ==================================================
-# Display Model Information
-# ==================================================
-# This function displays each trained model and its
-# training time to allow comparisons between models.
-def display_model_information(models):
-    # Display a heading for the model information.
-    print("\nTrained Model Information")
-    print("=" * 40)
-    
-    # Iterate through the trained models.
-    for model_name in models["models"]:
-        
-        # Display the model name.
-        print(f"\nModel: {model_name}")
-
-        # Retrieve and display the model's training time.
-        training_time = models["training_times"][model_name]
-        print(f"Training Time: {training_time:.2f} seconds")
-
-# ==================================================
 # Save Trained Models
 # ==================================================
 # This function saves trained models so they can be
