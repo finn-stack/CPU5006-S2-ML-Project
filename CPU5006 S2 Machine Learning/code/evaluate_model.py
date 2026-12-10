@@ -19,7 +19,7 @@ from sklearn.metrics import (
 # Evaluation Function 
 #===========================================================
 # This function evaluates the performance of all
-# traine ML models using the unseen, Fashion-MNIST test dataset.
+# trained ML models using the unseen, Fashion-MNIST test dataset.
 #
 # A separate evaluation function was chosen to keep
 # model training and model testing independent,
@@ -121,27 +121,28 @@ def evaluate_models(
                 model_predictions
             )
         )
-        #===========================================================
-        # Compare Models 
-        #===========================================================
-        # Evaluation results are stored in a comparison table
-        # to enable direct comparison between all machine
-        # learning models used within the project.
-        #
-        # This supports identification of the strongest
-        # performing model.
-        comparison_table = pd.DataFrame(results)
+    #===========================================================
+    # Compare Models 
+    #===========================================================
+    # Evaluation results are stored in a comparison table
+    # to enable direct comparison between all machine
+    # learning models used within the project.
+    #
+    # This supports identification of the strongest
+    # performing model.
+    
+    comparison_table = pd.DataFrame(results)
 
-        print ("\nModel Comparison")
-        print("Comparison_table")
+    print ("\nModel Comparison")
+    print(comparison_table)
     #===========================================================
     # Save Results
     #===========================================================
     # Results are exported to a CSV file so they can
     # be reused within the report, presentation and
     # future analysis without rerunning the evaluation.
-    comparison_table.to.csv(
-        "model_evaluation_resuts.csv",
+    comparison_table.to_csv(
+        "model_evaluation_results.csv",
         index=False
     )
 
