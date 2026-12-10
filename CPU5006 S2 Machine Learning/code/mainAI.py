@@ -12,9 +12,40 @@ from evaluate_model import evaluate_models #evaluation function
 # ==================================================
 # Main Function
 # ==================================================
-
 def main():
-
+    results = {
+        "logistic_regression": {
+        "accuracy": None,
+        "precision": None,
+        "recall": None,
+        "f1_score": None
+    },
+    "cnn": {
+        "accuracy": None,
+        "precision": None,
+        "recall": None,
+        "f1_score": None
+    },
+    "svm": {
+        "accuracy": None,
+        "precision": None,
+        "recall": None,
+        "f1_score": None
+    },
+    "random_forest": {
+        "accuracy": None,
+        "precision": None,
+        "recall": None,
+        "f1_score": None
+    }
+}
+    # ==============================================
+    # Display Program Information
+    # ==============================================
+    print("=" * 50)
+    print("Fashion-MNIST Classification Project")
+    print("=" * 50)
+    
     # ==================================================
     # Load and Preprocess Dataset
     # ==================================================
