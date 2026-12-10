@@ -31,7 +31,8 @@ def evaluate_models(
     models,
     X_test_flat,
     X_test_cnn,   
-    y_test
+    y_test,
+    class_names
 ):
     #===========================================================
     # Generate Predictions 
