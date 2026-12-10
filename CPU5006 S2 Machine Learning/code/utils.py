@@ -89,6 +89,18 @@ def create_model_directory():
     print("Model directory is ready.")
 
 # ==================================================
+# Create Model Directory
+# ==================================================
+def create_model_directory():
+
+    os.makedirs(
+        MODEL_DIRECTORY,
+        exist_ok=True
+    )
+
+    print("Model directory is ready.")
+
+# ==================================================
 # Prediction Function
 # ==================================================
 # This function generates predictions using a selected
@@ -133,17 +145,9 @@ def get_prediction_confidence(model, model_name, X_test_flat, X_test_cnn):
 # ==================================================
 # Save Trained Models
 # ==================================================
-# This function saves trained models so they can be
-# reused later without needing to retrain them.
 def save_trained_models(models):
-    
-    # Ensure the model storage directory exists.
     create_model_directory()
-
-    # Iterate through all trained models.
     for model_name, model in models["models"].items():
-        
-        # Save the CNN using the Keras file format.
         if model_name == "cnn":
             model.save(
                 os.path.join(
@@ -152,8 +156,6 @@ def save_trained_models(models):
                 )
             )
         else:
-
-            # Save traditional machine learning models using joblib.
             joblib.dump(
                 model,
                 os.path.join(
@@ -161,8 +163,6 @@ def save_trained_models(models):
                     f"{model_name}.joblib"
                 )
             )
-            
-        # Confirm that the model has been saved successfully.
         print(f"{model_name} saved successfully.")
 
 # ==================================================
