@@ -11,7 +11,6 @@ from evaluate_model import evaluate_models
 from utils import (
     display_model_information,
     save_trained_models,
-    save_results,
     plot_training_curves,  
     plot_feature_maps,      
     plot_model_comparison,  
@@ -71,22 +70,14 @@ def main():
     print(results)
 
     # ==================================================
-    # Save Results
-    # ==================================================
-    save_results(results)
-
-    # ==================================================
     # Generate Graphs for Report
     # ==================================================
     print("\nGenerating graphs for the report...")
-    # Generate Training Curves (Accuracy/Loss)
     plot_training_curves(models["cnn_history"])
-    # Generate Feature Maps (What the CNN sees)
     plot_feature_maps(models["models"]["cnn"], X_test_cnn)
-    # Generate Accuracy Comparison Bar Chart
     plot_model_comparison(results)
-    # Generate Training Time Comparison Bar Chart
-    plot_training_times(models)
+    plot_training_times(models["training_times"])
+    
     print("\nAll graphs generated and saved to your folder.")
     
     return results
