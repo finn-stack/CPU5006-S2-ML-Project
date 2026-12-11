@@ -1,4 +1,33 @@
 # ==================================================
+# Generative AI Declaration
+# ==================================================
+# Generative AI tools (DeepSeek and Gemini) were used to 
+# assist with formatting, structuring the code and debugging.
+# No AI was used to generate the code itself. 
+# All AI-generated content was reviewed and edited by me and 
+# all data analysis, interpretations and discussions are my own work.
+
+# ==================================================
+# External Source References
+# ==================================================
+# The following official documentation and resources were 
+# used to understand the implementation and hyperparameters 
+# of the machine learning models in this file:
+#
+# 1. Scikit-Learn Documentation (Logistic Regression): 
+#    https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html
+# 2. Scikit-Learn Documentation (Random Forest): 
+#    https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html
+# 3. Scikit-Learn Documentation (LinearSVC): 
+#    https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html
+# 4. TensorFlow/Keras Documentation (Sequential model): 
+#    https://www.tensorflow.org/api_docs/python/tf/keras/Sequential
+# 5. GeeksforGeeks (Random Forest Algorithm): 
+#    https://www.geeksforgeeks.org/random-forest-algorithm-in-machine-learning/
+# 6. GeeksforGeeks (Support Vector Machine): 
+#    https://www.geeksforgeeks.org/support-vector-machine-algorithm/
+
+# ==================================================
 # Imports
 # ==================================================
 # Import the machine learning models, neural
@@ -232,15 +261,4 @@ if __name__ == "__main__":
     )
 
     print("Training completed successfully.")
-
-
-
-# ==================================================
-# Generative AI Declaration
-# ==================================================
-# Generative AI tools (DeepSeek and Gemini) were used to 
-# assist with formatting, structuring the code and debugging
-# no AI was used to generate the code itself. 
-# All AI-generated content was reviewed and edited by me and 
-# all data analysis, interpretations and discussions are my own work.
 
