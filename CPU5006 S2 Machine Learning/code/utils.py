@@ -1,4 +1,32 @@
 # ==================================================
+# Generative AI Declaration
+# ==================================================
+# Generative AI tools (DeepSeek and Gemini) were used to 
+# assist with formatting, structuring the code and debugging.
+# No AI was used to generate the code itself. 
+# All AI-generated content was reviewed and edited by me and 
+# all data analysis, interpretations and discussions are my own work.
+
+
+# ==================================================
+# External Source References
+# ==================================================
+# The following official documentation and resources were 
+# used to understand and implement the machine learning 
+# models and visualisations in this file:
+#
+# 1. Scikit-Learn Documentation (Joblib saving): 
+#    https://scikit-learn.org/stable/model_persistence.html
+# 2. TensorFlow/Keras Documentation (Model saving): 
+#    https://www.tensorflow.org/guide/keras/save_and_load
+# 3. Matplotlib Documentation (Plotting): 
+#    https://matplotlib.org/stable/tutorials/index.html
+# 4. GeeksforGeeks (Confusion Matrix): 
+#    https://www.geeksforgeeks.org/confusion-matrix-machine-learning/
+
+
+
+# ==================================================
 # Imports
 # ==================================================
 # Import the pandas library to organize prediction results
@@ -350,13 +378,4 @@ def plot_misclassifications(X_test, y_test, preds, classes):
     plt.savefig('misclassifications.png')
     plt.close()
 
-
-# ==================================================
-# Generative AI Declaration
-# ==================================================
-# Generative AI tools (DeepSeek and Gemini) were used to 
-# assist with formatting, structuring the code and debugging.
-# No AI was used to generate the code itself. 
-# All AI-generated content was reviewed and edited by me and 
-# all data analysis, interpretations and discussions are my own work.
 
