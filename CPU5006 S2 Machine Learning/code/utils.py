@@ -31,9 +31,11 @@ OUTPUT_DIRECTORY = "output"
 # ==================================================
 # Display Model Information
 # ==================================================
-# This function displays the names of trained models
-# and their training times to allow performance comparisons.
-
+# This function displays the names of trained
+# machine learning models and their training times.
+#
+# Training time measurement allows the computational
+# efficiency of different models to be compared.
 def display_model_information(models):
     
     # Check that the input is a dictionary.
@@ -76,8 +78,10 @@ def display_model_information(models):
 # Create Model Directory
 # ==================================================
 # This function creates the directory used to store
-# trained machine learning models, ensuring a location
-# is available when saving models.
+# trained machine learning models.
+#
+# Creating the directory automatically prevents
+# errors when models are saved later in the project.
 def create_model_directory():
     # Create the directory if it does not already exist.
     # exist_ok=True prevents an error if it already exists.
@@ -91,8 +95,13 @@ def create_model_directory():
 # ==================================================
 # Prediction Function
 # ==================================================
-# This function generates predictions using a selected
-# trained model to classify the test dataset.
+# This function generates predictions using a
+# selected trained model.
+#
+# A separate function was used to centralise the
+# prediction process and ensure consistent handling
+# of traditional machine learning models and the
+# CNN model.
 def make_predictions(models, model_name, X_test_flat, X_test_cnn):
     # Check that the selected model exists.
     if model_name not in models["models"]:
@@ -115,8 +124,12 @@ def make_predictions(models, model_name, X_test_flat, X_test_cnn):
 # ==================================================
 # Prediction Confidence Function
 # ==================================================
-# This function retrieves prediction probabilities to
-# indicate how confident a model is in its predictions.
+# This function retrieves prediction probabilities
+# when they are available.
+#
+# Confidence values provide additional insight into
+# how certain a model is about its predictions and
+# support further analysis of classification results.
 def get_prediction_confidence(model, model_name, X_test_flat, X_test_cnn):
    
     # Retrieve prediction probabilities from the CNN.
@@ -133,9 +146,24 @@ def get_prediction_confidence(model, model_name, X_test_flat, X_test_cnn):
 # ==================================================
 # Save Trained Models
 # ==================================================
+# This function saves trained machine learning
+# models so they can be reused without needing
+# to repeat the training process.
+#
+# Saving models reduces future execution time
+# and allows trained classifiers to be retained
+# for later evaluation and analysis.
 def save_trained_models(models):
+    # Ensure the model storage directory exists
+    # before attempting to save any files.
     create_model_directory()
+    # Iterate through every trained model stored
+    # within the models dictionary.
     for model_name, model in models["models"].items():
+        # CNN models are saved using the Keras
+        # native format because they contain
+        # neural network architectures, weights
+        # and training configuration.
         if model_name == "cnn":
             model.save(
                 os.path.join(
@@ -143,6 +171,9 @@ def save_trained_models(models):
                     "cnn.keras"
                 )
             )
+        # Traditional machine learning models are
+        # saved using Joblib because it provides
+        # efficient storage for Scikit-learn models.
         else:
             joblib.dump(
                 model,
@@ -151,13 +182,19 @@ def save_trained_models(models):
                     f"{model_name}.joblib"
                 )
             )
+        # Display a confirmation message once the
+        # current model has been saved successfully.
         print(f"{model_name} saved successfully.")
 
 # ==================================================
 # Load Trained Models
 # ==================================================
-# This function loads previously saved models so they
-# can be used without repeating the training process.
+# This function loads previously saved machine
+# learning models.
+#
+# Loading existing models provides a faster
+# alternative to retraining and supports model reuse
+# across multiple program executions.
 def load_trained_models(models):
     
     # Iterate through the model names to load each model.
@@ -165,6 +202,12 @@ def load_trained_models(models):
         
         # Load the CNN using Keras.
         if model_name == "cnn":
+            # The file path is constructed automatically
+            # using the model name and storage directory.
+            #
+            # This ensures the correct saved model is
+            # retrieved without requiring manual file
+            # selection.
             file_path = os.path.join(MODEL_DIRECTORY, "cnn.keras")
             models["models"][model_name] = keras.models.load_model(file_path)
             
@@ -217,6 +260,19 @@ if __name__ == "__main__":
 # ==================================================
 # Graphing Functions
 # ==================================================
+# These functions generate visualisations of model
+# behaviour and performance.
+#
+# Visual analysis was included to support result
+# interpretation and provide figures for inclusion
+# within the scientific report.
+
+# This function plots CNN training and validation
+# accuracy across epochs.
+#
+# Training curves help identify learning behaviour
+# and can reveal underfitting or overfitting during
+# model development.
 def plot_training_curves(history):
     plt.plot(history.history['accuracy'], label='Train')
     plt.plot(history.history['val_accuracy'], label='Val')
@@ -225,18 +281,34 @@ def plot_training_curves(history):
     plt.savefig('training_curves.png')
     plt.close()
 
+
+# This function generates a bar chart comparing the
+# accuracy of all machine learning models.
+#
+# The graph provides a clear visual comparison of
+# classification performance.
 def plot_model_comparison(results_df):
     plt.bar(results_df['Model'], results_df['Accuracy'])
     plt.title('Accuracy Comparison')
     plt.savefig('accuracy_comparison.png')
     plt.close()
 
+# This function visualises training times for all
+# models.
+#
+# Training time analysis allows computational
+# efficiency to be compared alongside accuracy.
 def plot_training_times(times):
     plt.bar(times.keys(), times.values())
     plt.title('Training Times')
     plt.savefig('training_time_comparison.png')
     plt.close()
 
+# This function visualises CNN feature maps.
+#
+# Feature maps provide insight into how the
+# Convolutional Neural Network extracts image
+# features during classification.
 def plot_feature_maps(cnn_model, X_test_cnn):
     model = Model(inputs=cnn_model.inputs, outputs=cnn_model.layers[0].output)
     maps = model.predict(X_test_cnn[0:1], verbose=0)
@@ -248,6 +320,12 @@ def plot_feature_maps(cnn_model, X_test_cnn):
     plt.savefig('feature_maps.png')
     plt.close()
 
+# This function creates a graphical confusion
+# matrix.
+#
+# Confusion matrices make it easier to identify
+# classification errors and understand which
+# categories are frequently confused.
 def plot_confusion_matrix(cm, classes):
     plt.imshow(cm, cmap='Blues')
     plt.title('Confusion Matrix')
@@ -255,6 +333,12 @@ def plot_confusion_matrix(cm, classes):
     plt.savefig('confusion_matrix.png')
     plt.close()
 
+# This function displays incorrectly classified
+# images.
+#
+# Reviewing misclassified samples helps explain
+# model errors and identify challenging Fashion-
+# MNIST categories.
 def plot_misclassifications(X_test, y_test, preds, classes):
     wrong = np.where(preds != y_test)[0][:4] # Just 4 images
     
