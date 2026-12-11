@@ -149,3 +149,18 @@ def main():
 if __name__ == "__main__":
 
     main()
+
+
+
+# ==================================================
+# Generative AI Declaration
+# ==================================================
+# Generative AI tools (DeepSeek and Gemini) were used to 
+# assist with formatting, structuring the code and debugging.
+# No AI was used to generate the code itself. 
+# All AI-generated content was reviewed and edited by me and 
+# all data analysis, interpretations and discussions are my own work.
+
+
+
+
