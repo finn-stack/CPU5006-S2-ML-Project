@@ -89,18 +89,6 @@ def create_model_directory():
     print("Model directory is ready.")
 
 # ==================================================
-# Create Model Directory
-# ==================================================
-def create_model_directory():
-
-    os.makedirs(
-        MODEL_DIRECTORY,
-        exist_ok=True
-    )
-
-    print("Model directory is ready.")
-
-# ==================================================
 # Prediction Function
 # ==================================================
 # This function generates predictions using a selected
