@@ -1,4 +1,26 @@
 # ==================================================
+# Generative AI Declaration
+# ==================================================
+# Generative AI tools (DeepSeek and Gemini) were used to 
+# assist with formatting, structuring the code and debugging.
+# No AI was used to generate the code itself. 
+# All AI-generated content was reviewed and edited by me and 
+# all data analysis, interpretations and discussions are my own work.
+
+# ==================================================
+# External Source References
+# ==================================================
+# The following resources were used to structure the 
+# overall machine learning pipeline and workflow:
+#
+# 1. TensorFlow/Keras Documentation (Saving models): 
+#    https://www.tensorflow.org/guide/keras/save_and_load
+# 2. Scikit-Learn Documentation (Model evaluation): 
+#    https://scikit-learn.org/stable/modules/model_evaluation.html
+# 3. Matplotlib Documentation (Saving figures): 
+#    https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html
+
+# ==================================================
 # Imports
 # ==================================================
 # Import project modules responsible for
@@ -149,18 +171,5 @@ def main():
 if __name__ == "__main__":
 
     main()
-
-
-
-# ==================================================
-# Generative AI Declaration
-# ==================================================
-# Generative AI tools (DeepSeek and Gemini) were used to 
-# assist with formatting, structuring the code and debugging.
-# No AI was used to generate the code itself. 
-# All AI-generated content was reviewed and edited by me and 
-# all data analysis, interpretations and discussions are my own work.
-
-
 
 
