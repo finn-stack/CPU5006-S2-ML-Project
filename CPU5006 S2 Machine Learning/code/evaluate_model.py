@@ -1,3 +1,25 @@
+# ==================================================
+# Generative AI Declaration
+# ==================================================
+# Generative AI tools (DeepSeek and Gemini) were used to 
+# assist with formatting, structuring the code and debugging.
+# No AI was used to generate the code itself. 
+# All AI-generated content was reviewed and edited by me and 
+# all data analysis, interpretations and discussions are my own work.
+
+# ==================================================
+# External Source References
+# ==================================================
+# The following resources were used to understand model 
+# evaluation metrics and the generation of the report figures:
+#
+# 1. Scikit-Learn Documentation (Classification Report): 
+#    https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html
+# 2. Scikit-Learn Documentation (Confusion Matrix): 
+#    https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
+# 3. GeeksforGeeks (Confusion Matrix in ML): 
+#    https://www.geeksforgeeks.org/confusion-matrix-machine-learning/
+
 #===========================================================
 # Imports 
 #===========================================================
@@ -148,13 +170,5 @@ def evaluate_models(
 
     return comparison_table
 
-# ==================================================
-# Generative AI Declaration
-# ==================================================
-# Generative AI tools (DeepSeek and Gemini) were used to 
-# assist with formatting, structuring the code and debugging.
-# No AI was used to generate the code itself. 
-# All AI-generated content was reviewed and edited by me and 
-# all data analysis, interpretations and discussions are my own work.
 
 
