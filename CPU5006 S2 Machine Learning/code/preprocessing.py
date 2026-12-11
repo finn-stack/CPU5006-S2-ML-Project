@@ -1,4 +1,28 @@
 # ==================================================
+# Generative AI Declaration
+# ==================================================
+# Generative AI tools (DeepSeek and Gemini) were used to 
+# assist with formatting, structuring the code and debugging.
+# No AI was used to generate the code itself. 
+# All AI-generated content was reviewed and edited by me and 
+# all data analysis, interpretations and discussions are my own work.
+
+# ==================================================
+# External Source References
+# ==================================================
+# The following official documentation and resources were 
+# used to understand data loading and preprocessing for 
+# Fashion-MNIST:
+#
+# 1. TensorFlow/Keras Documentation (Fashion-MNIST Dataset): 
+#    https://www.tensorflow.org/api_docs/python/tf/keras/datasets/fashion_mnist
+# 2. Original Fashion-MNIST Dataset Repository: 
+#    https://github.com/zalandoresearch/fashion-mnist
+# 3. Matplotlib Documentation (imshow & subplots): 
+#    https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html
+
+
+# ==================================================
 # Imports
 # ==================================================
 from tensorflow.keras.datasets import fashion_mnist
@@ -176,13 +200,5 @@ if __name__ == "__main__":
 
 
 
-# ==================================================
-# Generative AI Declaration
-# ==================================================
-# Generative AI tools (DeepSeek and Gemini) were used to 
-# assist with formatting, structuring the code and debugging.
-# No AI was used to generate the code itself. 
-# All AI-generated content was reviewed and edited by me and 
-# all data analysis, interpretations and discussions are my own work.
 
 
