@@ -4,7 +4,6 @@ CPU5006 - Artificial Intelligence
 
 ## Team Members
 - Finnley Sheridan-Smith
-- Haydar Osman 
 
 ## Project Overview
 This repository contains all materials relating to the CPU5006 Machine Learning research project, including datasets, source code, experimental results, figures, documentation, and supporting artefacts.
