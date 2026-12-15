@@ -1,81 +1,85 @@
 # Source Code
 
-This folder contains the Python source code used to load the Fashion-MNIST dataset, prepare the data, train machine learning models, and evaluate their performance. The code has been separated into individual files to improve organisation, maintainability, and readability.
+This folder contains the Python source code used to load and preprocess the Fashion-MNIST dataset, train four machine learning models and evaluate their performance.
 
+The code is separated into individual files to improve organisation, readability and maintenance.
 
-# File Overview
-## mainAI.py
-This is the main entry point of the project. It coordinates the overall machine learning workflow by calling the preprocessing, training and evaluation components in the correct order.
+## File Overview
+
+### mainAI.py
+
+This is the main file that controls the machine learning workflow.
 
 Responsibilities:
-- Initialise the project.
-- Load project modules and configuration settings.
-- Coordinate the execution of the machine learning workflow.
-- Control the order of processing steps.
-- Manage communication between project components.
-- Compare model performance results.
-- Display and save final outputs and reports.
+- Run preprocessing, training and evaluation in the correct order.
+- Display model information and results.
+- Save trained models.
+- Generate graphs for the scientific report.
 
-## preprocessing.py
-This file is responsible for preparing the dataset before machine learning models are trained.
+### preprocessing.py
+
+This file prepares the Fashion-MNIST dataset before model training.
+
 Responsibilities:
-
 - Load the Fashion-MNIST dataset.
-- Inspect dataset dimensions and contents.
-- Normalise pixel values.
-- Prepare training and testing data.
-- Perform any additional preprocessing required by the models.
+- Inspect dataset dimensions and class labels.
+- Display sample clothing images.
+- Normalise pixel values from 0–255 to 0–1.
+- Reshape images for traditional machine learning models and the CNN.
+- Return the processed training and testing data.
 
-## train_model.py
-This file contains the implementation of the machine learning models used within the project.
-Responsibilities:
+### train_model.py
 
-- Create machine learning models.
-- Train models using the processed dataset.
-- Store trained model objects.
-- Compare multiple algorithms where appropriate.
+This file creates and trains the four classification models.
 
-Possible models include:
+Models implemented:
 - Logistic Regression
 - Random Forest
-- Support Vector Machine (SVM)
-- Neural Network
+- Support Vector Machine (LinearSVC)
+- Convolutional Neural Network (CNN)
 
-## evaluate_model.py
-This file evaluates the performance of the trained machine learning models.
 Responsibilities:
+- Create and configure each model.
+- Train models using the processed dataset.
+- Record training times.
+- Store trained models and CNN training history.
+- Return the models for evaluation.
 
-- Generate predictions.
-- Calculate evaluation metrics.
-- Produce classification reports.
+### evaluate_model.py
+
+This file evaluates the performance of the trained models using the Fashion-MNIST test dataset.
+
+Responsibilities:
+- Generate predictions for all four models.
+- Calculate classification accuracy.
+- Produce precision, recall and F1-score reports.
 - Generate confusion matrices.
 - Compare model performance.
+- Save evaluation results to a CSV file.
 
-Evaluation metrics may include:
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-- Confusion Matrix
+### utils.py
 
-## utils.py 
-If wanted this file contains helper functions that may be reused throughout the project.
-Typical responsibilities:
+This file contains reusable functions that support the project.
 
-- Data display functions.
-- Graph generation.
-- Result formatting.
-- Common utility functions used across multiple files.
+Responsibilities:
+- Display model information and training times.
+- Save and load trained models.
+- Generate predictions and retrieve prediction probabilities where supported.
+- Create training and validation accuracy graphs.
+- Generate model accuracy and training-time comparisons.
+- Visualise CNN feature maps.
+- Display confusion matrices and misclassified images.
 
-If no reusable helper functions are required, this file may be omitted from the project.
+## Project Workflow
 
+The project follows these steps:
 
+1. Load the Fashion-MNIST dataset using preprocessing.py.
+2. Inspect, normalise and reshape the images.
+3. Train all four classification models using train_model.py.
+4. Display training information and save the models.
+5. Evaluate model performance using evaluate_model.py.
+6. Generate classification reports and confusion matrices.
+7. Save the results and generate graphs using utils.py.
 
-## Workflow
-The typical execution flow of the project is:
-
-1. Load the dataset in preprocessing.py.
-2. Prepare and normalise the data.
-3. Train machine learning models using train_model.py.
-4. Evaluate model performance using evaluate_model.py.
-5. Present results through visualisations and performance metrics.
+The complete workflow is controlled by mainAI.py.
