@@ -1,37 +1,50 @@
 # CPU5006 S2 Machine Learning Research Project
+
 ## Module
 CPU5006 - Artificial Intelligence
 
-## Team Members
-- Finnley Sheridan-Smith
+## Student
+Finnley Sheridan-Smith
+
+Individual submission.
 
 ## Project Overview
-This repository contains all materials relating to the CPU5006 Machine Learning research project, including datasets, source code, experimental results, figures, documentation, and supporting artefacts.
 
-The project aims to investigate a machine learning research question, develop and evaluate multiple machine learning models, and present the findings through a scientific research paper and conference presentation.
+This repository contains the source code, experimental results, figures and documentation for the CPU5006 S2 Machine Learning research project.
+
+The project investigates image classification using Fashion-MNIST and compares traditional machine learning models with a Convolutional Neural Network (CNN).
+
+The findings were presented in a scientific research paper and individual conference presentation.
 
 ## Research Topic
-Fashion-MNIST Image Classification
-Fashion-MNIST is a computer vision dataset consisting of grayscale images representing different categories of clothing items. This project investigates how effectively machine learning algorithms can classify clothing images and compares the performance of traditional machine learning techniques with deep learning approaches.
+
+**Fashion-MNIST Image Classification**
+
+Fashion-MNIST contains grayscale images of clothing items. The project investigates how accurately different machine learning models can classify these images, particularly when clothing categories look similar.
 
 ## Research Question
-How does the performance of Logistic Regression, Random Forest, Support Vector Machine (SVM), and Convolutional Neural Network (CNN) models compare when classifying Fashion-MNIST images?
+
+How well can Logistic Regression, Random Forest, Support Vector Machine (SVM) and Convolutional Neural Network (CNN) models classify Fashion-MNIST images, and which achieves the highest accuracy?
 
 ## Hypothesis
-It is expected that the Convolutional Neural Network (CNN) will achieve the highest classification accuracy due to its ability to automatically learn complex image features, while traditional machine learning models will show lower but competitive performance.
+
+The CNN was expected to achieve the highest classification accuracy because it can learn patterns and features within images.
+
+The experimental results supported this hypothesis, with the CNN achieving 91.07% accuracy.
 
 ## Project Objectives
-- Investigate the problem of image classification.
-- Explore existing machine learning approaches for image recognition.
-- Build and train multiple machine learning models.
-- Evaluate model performance using standard evaluation metrics.
-- Compare classification results across different algorithms.
-- Identify strengths and weaknesses of each model.
-- Determine the most suitable algorithm for the Fashion-MNIST dataset.
+
+1. Investigate the problem of clothing image classification.
+2. Prepare the Fashion-MNIST dataset for training.
+3. Implement and train four classification models.
+4. Evaluate performance using multiple metrics.
+5. Compare the results and identify the best-performing model.
 
 ## Dataset
-## Fashion-MNIST Dataset
-## Dataset Information:
+
+**Fashion-MNIST Dataset**
+
+Dataset Information:
 
 - 70,000 grayscale images
 - 10 clothing categories
@@ -39,8 +52,9 @@ It is expected that the Convolutional Neural Network (CNN) will achieve the high
 - 60,000 training samples
 - 10,000 testing samples
 
-## Clothing Categories
-- T-Shirt/Top
+### Clothing Categories
+
+- T-shirt/Top
 - Trouser
 - Pullover
 - Dress
@@ -51,89 +65,134 @@ It is expected that the Convolutional Neural Network (CNN) will achieve the high
 - Bag
 - Ankle Boot
 
-## Dataset 
-Fashion-MNIST 
+### Dataset Source
 
-### Dataset Source 
-Fashion-MNIST Dataset (Zalando Research) https://github.com/zalandoresearch/fashion-mnist 
+[Fashion-MNIST Dataset - Zalando Research](https://github.com/zalandoresearch/fashion-mnist)
 
-### Dataset Access 
-The dataset is accessed directly using the TensorFlow/Keras dataset API rather than being stored within this repository.
+### Dataset Access
 
-python:
-
-from tensorflow.keras.datasets import fashion_mnist
-(X_train, y_train), (X_test, y_test) = fashion_mnist.load_data()
+The dataset is loaded directly using the TensorFlow/Keras dataset API rather than being stored in the repository.
 
 ## Machine Learning Models
-The following algorithms will be implemented and evaluated:
 
-## Logistic Regression
-A baseline machine learning classifier.
+Four classification models were implemented and evaluated.
 
-## Random Forest
-An ensemble learning algorithm based on decision trees.
+### Logistic Regression
 
-## Support Vector Machine (SVM)
-A supervised machine learning model designed for classification tasks.
+A simple classification model used as a baseline for comparing the other algorithms.
 
-## Convolutional Neural Network (CNN)
-A deep learning architecture specifically designed for image processing and computer vision tasks.
+### Random Forest
+
+A model that combines multiple decision trees to make predictions.
+
+### Support Vector Machine (SVM)
+
+A classification model that finds boundaries between different clothing categories.
+
+The final implementation uses LinearSVC to improve training efficiency.
+
+### Convolutional Neural Network (CNN)
+
+A deep learning model designed for image classification. It uses convolutional layers to learn patterns and features within images.
 
 ## Data Preparation
-The dataset may undergo the following preprocessing steps:
 
-- Dataset exploration
-- Class distribution analysis
-- Image normalisation
-- Pixel value scaling
-- Data reshaping
-- Feature extraction (where applicable)
-- Training and testing split validation
+The following preprocessing steps were completed:
+
+- Dataset loading and inspection.
+- Visualisation of sample clothing images.
+- Pixel normalisation from 0–255 to 0–1.
+- Flattening images into 784 features for traditional machine learning models.
+- Reshaping images into 28 × 28 × 1 arrays for the CNN.
+- Preparation of training and testing data.
 
 ## Evaluation Metrics
-### Models will be compared using:
+
+All four models were evaluated using:
 
 - Accuracy
 - Precision
 - Recall
-- F1 Score
-- Confusion Matrix
+- F1-score
+- Confusion matrices
+- Classification reports
 
-### Additional Evaluation
-- Training Time
-- Prediction Time
-- Classification Reports
-- Per-Class Performance Analysis
+Training times were also recorded to compare computational efficiency.
 
-## Expected Outputs
+## Experimental Results
+
+The following classification accuracies were recorded:
+
+| Model | Accuracy |
+|---|---:|
+| Logistic Regression | 84.31% |
+| Random Forest | 87.64% |
+| Support Vector Machine | 84.02% |
+| CNN | 91.07% |
+
+The CNN achieved the highest classification accuracy, followed by Random Forest.
+
+The results also showed that similar-looking clothing categories, particularly shirts, pullovers and coats, remained difficult to classify correctly.
+
+## Generated Outputs
+
 ### Model Evaluation
-- Classification Reports
-- Confusion Matrices
-- Performance Comparison Tables
-- Final Model Rankings
-  
+
+- Classification reports.
+- Confusion matrices.
+- Model accuracy comparison table.
+- CSV file containing evaluation results.
+- Saved trained models.
+
 ### Visualisations
-- Sample Dataset Images
-- Class Distribution Charts
-- Confusion Matrix Heatmaps
-- Accuracy Comparison Graphs
-- Training and Validation Curves (CNN)
+
+- Sample Fashion-MNIST images.
+- CNN training and validation accuracy curves.
+- Model accuracy comparison graph.
+- Training time comparison graph.
+- CNN confusion matrix.
+- CNN feature maps.
+- Examples of incorrectly classified images.
+
+## Project Structure
+
+### Source Code
+
+The `code` folder contains:
+
+- `mainAI.py` - Controls the complete workflow.
+- `preprocessing.py` - Loads and prepares the dataset.
+- `train_model.py` - Trains the four classification models.
+- `evaluate_model.py` - Evaluates model performance.
+- `utils.py` - Provides model-saving and graphing functions.
+- `README.md` - Explains the source code.
+
+### Supporting Files
+
+- `requirements.txt` - Lists the required Python libraries.
+- Dataset documentation.
+- Experimental results and figures.
+- Scientific research paper and supporting documentation.
 
 ## Project Status
-- Component	Status
-- Research Topic	Proposed
-- Dataset	Selected
-- Research Question	Proposed
-- Algorithms	Proposed
-- Literature Review	Pending
-- Implementation	Pending
-- Evaluation	Pending
-- Final Report	Pending
+
+| Component | Status |
+|---|---|
+| Research Topic | Completed |
+| Dataset Selection | Completed |
+| Research Question | Completed |
+| Literature Review | Completed |
+| Data Preprocessing | Completed |
+| Model Training | Completed |
+| Model Evaluation | Completed |
+| Results and Visualisations | Completed |
+| Scientific Research Paper | Completed |
+| Conference Presentation | Completed |
 
 ## Module Assessment Deliverables
-- Machine Learning Research Paper
-- Experimental Results
-- Source Code Repository
-- Conference-Style Presentation
-- Supporting Documentation
+
+- Machine Learning Scientific Research Paper.
+- Python Source Code Repository.
+- Experimental Results and Visualisations.
+- Individual Conference Presentation.
+- Supporting Documentation.
